@@ -1,0 +1,57 @@
+# SARI-KA — Handmade Sarees Boutique
+
+> Authentic handwoven Indian silk sarees, bridal sarees, bridal lehengas, salwar suits, and festive kids ethnic wear from Jaystambh Chowk, Satna (Madhya Pradesh), India — with instant UPI QR checkout, GST invoicing, and live local courier tracking.
+
+SARI-KA is a heritage boutique located at Tattoo Shop Satna, Near Shiv Temple, Jaystambh Chowk, Satna (M.P.) 485001, India. Customers can browse full-screen uncropped weave photography, apply tiered purchase-order coupons, pay in INR via UPI QR or cash/card, download GST tax invoices, and track deliveries live from Satna.
+
+## Boutique Information
+
+- **Store Name:** SARI-KA
+- **Tagline:** Handwoven Heritage Sarees · Crafted for Heirloom Grace
+- **Address:** Tattoo Shop Satna, Near Shiv Temple, Jaystambh Chowk, Satna (M.P.) 485001, India
+- **Coordinates:** 24.5764° N, 80.8322° E
+- **Google Maps:** https://www.google.com/maps/search/?api=1&query=24.5764,80.8322
+- **Phone / WhatsApp:** +91 7028984796
+- **UPI Payment ID:** 7028984796@upi
+- **Instagram:** @sarika.satna
+- **Currency:** INR (₹)
+- **Payment Methods:** UPI QR, Cash, Credit/Debit Card
+
+## Key Pages
+
+- [Boutique Storefront](https://sari-ka.ai.studio/): Browse all catalogs including Sarees, Bridal Sarees, Bridal Lehengas, Salwar Suits, Kurti, Plazo, and Kids Wear with full-screen zoomable product images and bag checkout.
+- [Live Order & Courier Tracking](https://sari-ka.ai.studio/?app=mobile&tab=tracking): Track Satna local delivery and courier dispatch status with live location updates.
+- [Customer Reviews & Feedback](https://sari-ka.ai.studio/?app=mobile&tab=feedback): Read verified customer reviews and share boutique feedback.
+- [Boutique Support & Consultation](https://sari-ka.ai.studio/?app=mobile&tab=support): Chat directly with the SARI-KA Satna boutique team for sizing, bridal styling, and order help.
+
+## Product Catalog & Sample Pricing (INR)
+
+### Sarees
+- **Sindoor Katan Banarasi Zari** (SK-BAN-101) — Varanasi Pure Katan Mulberry Silk — ₹18,500 (MRP ₹22,000)
+- **Marakata Temple Kanjeevaram** (SK-KAN-204) — Kanchipuram 3-Ply Mulberry Silk — ₹24,900 (MRP ₹28,500)
+- **Noor Ivory Chanderi Tissue** (SK-CHN-302) — Chanderi, M.P. Silk-Cotton Handloom — ₹9,400 (MRP ₹11,200)
+- **Vindhya Saffron Ghicha Tussar** (SK-TUS-408) — Organic Wild Tussar Silk — ₹11,800 (MRP ₹13,500)
+- **Narmada Indigo Maheshwari** (SK-MAH-510) — Maheshwar, M.P. Mercerized Silk-Cotton — ₹7,600 (MRP ₹8,900)
+
+### Bridal Sarees & Lehengas
+- **Jaystambh Bridal Tanchoi Saree** (SK-BAN-612) — Varanasi Satin-Weave Pure Silk — ₹26,500 (MRP ₹31,000)
+- **Rajwadi Crimson Zardozi Bridal Lehenga** (SK-LEH-701) — 20-kali Raw Silk & Velvet Zari — ₹42,500 (MRP ₹49,900)
+
+### Salwar Suits & Kids Ethnic Wear
+- **Chanderi Zari Anarkali Salwar Suit Set** (SK-SAL-801) — 3-Piece Handloom Chanderi Silk & Organza Dupatta — ₹6,800 (MRP ₹8,200)
+- **Vindhya Kids Festive Silk Pattu & Lehenga Set** (SK-KID-901) — Cotton-lined Tissue Silk (ages 2–12Y) — ₹3,400 (MRP ₹4,200)
+
+## Active Purchase-Order Coupons
+
+- **SARIKA200:** ₹200 OFF on purchase orders of ₹1,500 or more.
+- **SARIKA500:** ₹500 OFF on purchase orders of ₹3,000 and above.
+
+## Return & Exchange Policy
+
+7-Day Handloom Exchange & Return Policy: Unworn sarees with intact silk-mark tags and original invoice may be returned or exchanged within 7 days of delivery at the Jaystambh Chowk, Satna boutique or via scheduled courier pickup. Refunds are processed within 3 business days to the original UPI/bank account.
+
+## Machine-Readable Resources
+
+- [XML Sitemap](https://sari-ka.ai.studio/sitemap.xml)
+- [Robots Policy](https://sari-ka.ai.studio/robots.txt)
+- [Installable App Manifest](https://sari-ka.ai.studio/manifest.webmanifest)

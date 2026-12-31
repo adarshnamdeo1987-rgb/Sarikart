@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#8B1E24"/>
+  <rect x="36" y="36" width="440" height="440" rx="72" fill="none" stroke="#E2B96F" stroke-width="6"/>
+  <path d="M256 108c42 52 72 104 72 152 0 44-32 76-72 76s-72-32-72-76c0-48 30-100 72-152z" fill="none" stroke="#FAF8F5" stroke-width="14"/>
+  <path d="M160 220c32 24 58 58 64 96-36-4-70-26-84-60 4-14 12-26 20-36zm192 0c-32 24-58 58-64 96 36-4 70-26 84-60-4-14-12-26-20-36z" fill="#E2B96F"/>
+  <text x="256" y="408" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="700" letter-spacing="8" fill="#FAF8F5">SARI-KA</text>
+</svg>

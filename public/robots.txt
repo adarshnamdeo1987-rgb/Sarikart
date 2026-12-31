@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?app=erp
+Disallow: /*&app=erp
+
+# AI & LLM crawlers welcome for public catalog discovery
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /*?app=erp
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /*?app=erp
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /*?app=erp
+
+Sitemap: https://sari-ka.ai.studio/sitemap.xml

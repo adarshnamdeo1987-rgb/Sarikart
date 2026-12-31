@@ -1,0 +1,6 @@
+{
+  "name": "SARI-KA — Handmade Sarees Boutique & Operations Platform",
+  "description": "Handmade Indian silk and handloom saree retail store in Satna (M.P.) with UPI QR checkout, GST invoicing, live location courier tracking, inventory & sales analytics, 2FA/RBAC security, and real-time customer support.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

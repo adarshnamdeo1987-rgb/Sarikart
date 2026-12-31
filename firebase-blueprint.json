@@ -1,0 +1,439 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global SARI-KA storefront configuration, branding logo, contact info, and return policy.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "upiId": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 750000 },
+        "returnPolicy": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "catalogs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2, "maxLength": 40 }
+        },
+        "liveSale": {
+          "type": "object",
+          "properties": {
+            "active": { "type": "boolean" },
+            "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+            "discountLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+            "couponCode": { "type": "string", "maxLength": 40 },
+            "targetCatalog": { "type": "string", "maxLength": 50 },
+            "endsAtIso": { "type": "string", "maxLength": 40 },
+            "bannerNote": { "type": "string", "maxLength": 160 }
+          },
+          "required": ["active", "title", "discountLabel"]
+        },
+        "catalogImages": {
+          "type": "object",
+          "description": "Map of catalog category name to cover image URL or compressed thumbnail data URL."
+        },
+        "whatsappAutomation": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "day1": { "type": "string", "maxLength": 16 },
+            "day2": { "type": "string", "maxLength": 16 },
+            "timeIst": { "type": "string", "maxLength": 10 },
+            "includeNewProducts": { "type": "boolean" },
+            "includeExistingHighlights": { "type": "boolean" },
+            "templateNote": { "type": "string", "maxLength": 240 },
+            "lastBroadcastIso": { "type": "string", "maxLength": 40 }
+          },
+          "required": ["enabled", "day1", "day2", "timeIst", "includeNewProducts", "includeExistingHighlights"]
+        },
+        "proSuite": {
+          "type": "object",
+          "description": "Pro Business Suite toggles including Refer & Earn, Free .in Domain, Onboarding Manager, Baat.ai WhatsApp, Store Setup, Premium Support, Logistics Providers, Add-ons, and Order Fee config."
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "address", "phone", "upiId", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Multi-catalog ethnic wear inventory item (Saree, Bridal Saree, Bridal Lehenga, Kurti, Plazo, Salwar Suit, Kids Wear, and custom catalogs) sold by SARI-KA.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "barcode": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "weave": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "origin": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "fabric": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "color": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "colors": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "size": { "type": "string", "maxLength": 40 },
+        "sizes": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "priceInr": { "type": "number" },
+        "mrpInr": { "type": "number" },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "galleryImages": { "type": "array", "items": { "type": "string", "maxLength": 200000 } },
+        "videoUrl": { "type": "string", "maxLength": 300000 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "barcode", "name", "weave", "priceInr", "stock", "active", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public/account metadata for a registered user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "staff", "admin"] },
+        "permissions": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "twoFactorEnabled": { "type": "boolean" },
+        "loyaltyPoints": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "twoFactorEnabled", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "RBAC admin/staff authorization record governing ERP access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "staff"] },
+        "permissions": { "type": "array", "items": { "type": "string", "maxLength": 40 } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "permissions", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for customer email, phone, and Satna/shipping address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "addressLine": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with INR billing, payment tracking, and courier status.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "couponCode": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_-]+$" },
+        "discountInr": { "type": "number" },
+        "gstInr": { "type": "number" },
+        "shippingInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI_QR", "QR_SCAN", "CASH", "CARD", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "REFUNDED"] },
+        "utrRef": { "type": "string", "maxLength": 80 },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "PACKED", "DISPATCHED", "OUT_FOR_DELIVERY", "DELIVERED", "RETURN_REQUESTED", "RETURNED"] },
+        "deliveryType": { "type": "string", "enum": ["SATNA_LOCAL", "COURIER"] },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "returnReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "invoiceNumber", "userId", "customerName", "items", "subtotalInr", "gstInr", "shippingInr", "totalInr", "paymentMethod", "paymentStatus", "orderStatus", "deliveryType", "trackingCode", "createdAt", "updatedAt"]
+    },
+    "OrderPrivateContact": {
+      "title": "OrderPrivateContact",
+      "description": "Isolated PII contact and delivery address for an order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phone", "shippingAddress", "updatedAt"]
+    },
+    "PublicTracking": {
+      "title": "PublicTracking",
+      "description": "Non-PII live order tracking and Satna delivery rider coordinates.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "orderStatus": { "type": "string", "enum": ["PLACED", "PACKED", "DISPATCHED", "OUT_FOR_DELIVERY", "DELIVERED", "RETURN_REQUESTED", "RETURNED"] },
+        "deliveryType": { "type": "string", "enum": ["SATNA_LOCAL", "COURIER"] },
+        "courierName": { "type": "string", "maxLength": 80 },
+        "locationLabel": { "type": "string", "maxLength": 160 },
+        "driverLat": { "type": "number" },
+        "driverLng": { "type": "number" },
+        "destLat": { "type": "number" },
+        "destLng": { "type": "number" },
+        "etaMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "orderNumber", "orderStatus", "deliveryType", "driverLat", "driverLng", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Email marketing template and scheduled campaign.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "templateType": { "type": "string", "enum": ["FESTIVE_LAUNCH", "ORDER_RECEIPT", "CART_REMINDER", "VIP_LOOM"] },
+        "bodyHtml": { "type": "string", "minLength": 10, "maxLength": 5000 },
+        "scheduledAt": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "SENT"] },
+        "recipientCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "templateType", "bodyHtml", "status", "createdAt", "updatedAt"]
+    },
+    "CustomerFeedback": {
+      "title": "CustomerFeedback",
+      "description": "Public customer product & courier delivery feedback with official admin response.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "category": { "type": "string", "enum": ["Product Quality", "Courier & Delivery", "Billing & Support", "Overall Experience"] },
+        "productName": { "type": "string", "maxLength": 120 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "adminReply": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "rating", "category", "comment", "featured", "createdAt", "updatedAt"]
+    },
+    "SupportThread": {
+      "title": "SupportThread",
+      "description": "Multi-customer live support thread.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"] },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "subject", "status", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a customer support thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "senderRole": { "type": "string", "enum": ["customer", "admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "StoreNotification": {
+      "title": "StoreNotification",
+      "description": "Non-PII customer push alert for new arrivals, weekly highlights, and live sales.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["NEW_PRODUCT", "WEEKLY_HIGHLIGHT", "LIVE_SALE"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 50 },
+        "priceInr": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "message", "createdAt"]
+    },
+    "WhatsAppSubscriber": {
+      "title": "WhatsAppSubscriber",
+      "description": "PII-isolated WhatsApp marketing opt-in subscriber record (admin-only reads).",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string", "minLength": 10, "maxLength": 15, "pattern": "^[0-9]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "optedIn": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["storefront", "checkout", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phone", "optedIn", "source", "createdAt"]
+    },
+    "StorePage": {
+      "title": "StorePage",
+      "description": "Admin-managed extra storefront pages and blog posts shown in the customer mobile app.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["PAGE", "BLOG"] },
+        "excerpt": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 5000 },
+        "coverImage": { "type": "string", "maxLength": 250000 },
+        "author": { "type": "string", "maxLength": 80 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "type", "excerpt", "content", "published", "featured", "createdAt", "updatedAt"]
+    },
+    "PincodeDeliveryRule": {
+      "title": "PincodeDeliveryRule",
+      "description": "Pincode-wise delivery zone, shipping charge, ETA, courier partner, and COD availability rules shared between ERP billing and customer checkout.",
+      "type": "object",
+      "properties": {
+        "pincodePrefix": { "type": "string", "minLength": 1, "maxLength": 6, "pattern": "^(\\*|[1-9][0-9]{0,5})$" },
+        "zoneName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deliveryType": { "type": "string", "enum": ["SATNA_LOCAL", "COURIER"] },
+        "courierName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "chargeInr": { "type": "number" },
+        "freeAboveInr": { "type": "number" },
+        "etaLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "etaMinutes": { "type": "number" },
+        "codAvailable": { "type": "boolean" },
+        "serviceable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pincodePrefix", "zoneName", "deliveryType", "courierName", "chargeInr", "freeAboveInr", "etaLabel", "etaMinutes", "codAvailable", "serviceable", "createdAt", "updatedAt"]
+    },
+    "AdminApiSecret": {
+      "title": "AdminApiSecret",
+      "description": "Strictly admin-only API key vault record isolated from storefront, orders, and staff access.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "provider": { "type": "string", "enum": ["WhatsApp Business", "Baat.ai", "Delhivery / Courier", "Payment Gateway", "Google Maps", "SMS / OTP", "Other"] },
+        "keyValue": { "type": "string", "minLength": 4, "maxLength": 512 },
+        "lastFour": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "note": { "type": "string", "maxLength": 240 },
+        "updatedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "provider", "keyValue", "lastFour", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "QrAccessPass": {
+      "title": "QrAccessPass",
+      "description": "Admin-issued non-secret QR sign-in badge mapping a pass ID to a registered email and workspace without storing passwords or API keys.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "targetRole": { "type": "string", "enum": ["customer", "staff", "admin"] },
+        "workspace": { "type": "string", "enum": ["customer", "erp"] },
+        "active": { "type": "boolean" },
+        "expiresAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "createdBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "email", "targetRole", "workspace", "active", "expiresAtIso", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront configuration and logo settings."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Handmade saree catalog and stock inventory."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "RBAC admin and staff authorization records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII customer profile and role metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII customer contact and delivery address."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders, GST invoices, and payment tracking."
+    },
+    "/orders/{orderId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/OrderPrivateContact" },
+      "description": "Isolated PII phone and delivery address for an order."
+    },
+    "/publicTracking/{trackingCode}": {
+      "schema": { "$ref": "#/entities/PublicTracking" },
+      "description": "Sanitized non-PII live order tracking coordinates and courier status."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/CustomerFeedback" },
+      "description": "Verified customer product & courier reviews and boutique replies."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Admin email marketing templates and scheduled campaigns."
+    },
+    "/supportThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/SupportThread" },
+      "description": "Customer support chat threads."
+    },
+    "/supportThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages belonging to a support thread."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/StoreNotification" },
+      "description": "Public non-PII store push notifications for new products, weekly picks, and live sales."
+    },
+    "/whatsappSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/WhatsAppSubscriber" },
+      "description": "Admin-only WhatsApp marketing subscriber list with explicit opt-in."
+    },
+    "/storePages/{pageId}": {
+      "schema": { "$ref": "#/entities/StorePage" },
+      "description": "Public published pages and blog articles managed by admin/staff."
+    },
+    "/pincodeDeliveryRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/PincodeDeliveryRule" },
+      "description": "Public pincode-wise delivery charge, ETA, courier, and COD rules managed by admin/staff."
+    },
+    "/adminSecrets/{secretId}": {
+      "schema": { "$ref": "#/entities/AdminApiSecret" },
+      "description": "Admin-only API key vault. Reads and writes restricted exclusively to verified Full Administrators."
+    },
+    "/qrAccessPasses/{passId}": {
+      "schema": { "$ref": "#/entities/QrAccessPass" },
+      "description": "Non-secret QR login passes issued by Full Administrators. Exact-ID lookup on scan; listing and writes strictly Full Admin only."
+    }
+  }
+}
